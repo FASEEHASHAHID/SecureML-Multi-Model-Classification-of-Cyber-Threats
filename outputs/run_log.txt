@@ -1,0 +1,208 @@
+
+[intrusion] Loading data/02-14-2018.csv ...
+[intrusion] Loaded shape after cleaning: (50000, 79)
+
+===== Inspecting: intrusion =====
+Shape (rows, columns): (50000, 79)
+Columns with missing values: 2
+Flow Byts/s    293
+Flow Pkts/s    293
+dtype: int64
+Infinite values found (turned into missing): {'Flow Byts/s': 1547, 'Flow Pkts/s': 3824}
+Duplicate rows removed: 373767
+Top 5 columns with most outliers (IQR rule):
+Fwd Seg Size Min    19639
+Fwd Pkt Len Min     11576
+Pkt Len Min         11496
+Bwd Pkts/s          11317
+Bwd Pkt Len Min     11127
+dtype: int64
+Class distribution (0 = normal, 1 = positive):
+       count  percent
+Label                
+0      43028    86.06
+1       6972    13.94
+Balance: IMBALANCED (ratio 6.17 : 1)
+  saved figures/intrusion/1_class_balance.png
+  saved figures/intrusion/2_correlation_heatmap.png
+  saved figures/intrusion/3_feature_distributions.png
+[intrusion] Train: (40000, 78), Test: (10000, 78)
+[intrusion] Constant columns removed: 10
+[intrusion] Features after preprocessing: 70
+  WARNING: Logistic Regression (no scaling) hit max_iter=1000 (did not fully converge)
+  Logistic Regression (no scaling): done in 10.2s
+  Logistic Regression (scaled): done in 0.1s
+  KNN (k=3): done in 9.2s
+  KNN (k=15): done in 9.4s
+  Decision Tree (unpruned): done in 0.3s
+  Decision Tree (max_depth=8): done in 0.2s
+  Random Forest: done in 1.4s
+  Gradient Boosting: done in 21.2s
+  Unpruned tree depth: 6, leaves: 8
+  Limited tree depth: 4, leaves: 5
+
+===== Results: intrusion =====
+                           Model  Train Accuracy  Test Accuracy  Precision  Recall     F1  F1 (macro)  Gap (train-test)  Time (s)
+Logistic Regression (no scaling)          0.9994         0.9995     0.9986  0.9978 0.9982      0.9990           -0.0001   10.1537
+    Logistic Regression (scaled)          0.9999         0.9998     0.9993  0.9993 0.9993      0.9996            0.0001    0.1186
+                       KNN (k=3)          1.0000         0.9999     1.0000  0.9993 0.9996      0.9998            0.0000    9.1537
+                      KNN (k=15)          0.9998         0.9999     1.0000  0.9993 0.9996      0.9998           -0.0000    9.3579
+        Decision Tree (unpruned)          1.0000         1.0000     1.0000  1.0000 1.0000      1.0000            0.0000    0.2522
+     Decision Tree (max_depth=8)          0.9999         0.9999     1.0000  0.9993 0.9996      0.9998            0.0000    0.2137
+                   Random Forest          1.0000         0.9999     1.0000  0.9993 0.9996      0.9998            0.0001    1.3592
+               Gradient Boosting          1.0000         1.0000     1.0000  1.0000 1.0000      1.0000            0.0000   21.1973
+  saved figures/intrusion/4_confusion_matrices.png
+  saved figures/intrusion/5_model_comparison.png
+  saved figures/intrusion/6_train_vs_test.png
+  saved figures/intrusion/7_tree_depth.png
+
+Top 10 features (Random Forest):
+Fwd Seg Size Min     0.1566
+Fwd Header Len       0.0933
+Fwd Act Data Pkts    0.0754
+Subflow Fwd Byts     0.0704
+Subflow Bwd Pkts     0.0563
+Bwd Header Len       0.0537
+Dst Port             0.0521
+TotLen Fwd Pkts      0.0516
+Subflow Fwd Pkts     0.0487
+Tot Fwd Pkts         0.0459
+  saved outputs/results_intrusion.csv
+
+[phishing] Loading data/dataset_phishing.csv ...
+[phishing] Loaded shape after cleaning: (11256, 88)
+
+===== Inspecting: phishing =====
+Shape (rows, columns): (11256, 88)
+Columns with missing values: 0
+Infinite values found (turned into missing): 0
+Duplicate rows removed: 174
+Top 5 columns with most outliers (IQR rule):
+domain_in_title    2542
+prefix_suffix      2272
+ratio_extErrors    2098
+web_traffic        2086
+phish_hints        2020
+dtype: int64
+Class distribution (0 = normal, 1 = positive):
+        count  percent
+status                
+0        5715    50.77
+1        5541    49.23
+Balance: BALANCED (ratio 1.03 : 1)
+  saved figures/phishing/1_class_balance.png
+  saved figures/phishing/2_correlation_heatmap.png
+  saved figures/phishing/3_feature_distributions.png
+[phishing] Train: (9004, 87), Test: (2252, 87)
+[phishing] Constant columns removed: 6
+[phishing] Features after preprocessing: 81
+  WARNING: Logistic Regression (no scaling) hit max_iter=1000 (did not fully converge)
+  Logistic Regression (no scaling): done in 2.4s
+  Logistic Regression (scaled): done in 0.1s
+  KNN (k=3): done in 0.5s
+  KNN (k=15): done in 0.6s
+  Decision Tree (unpruned): done in 0.3s
+  Decision Tree (max_depth=8): done in 0.1s
+  Random Forest: done in 0.7s
+  Gradient Boosting: done in 4.9s
+  Unpruned tree depth: 22, leaves: 410
+  Limited tree depth: 8, leaves: 99
+
+===== Results: phishing =====
+                           Model  Train Accuracy  Test Accuracy  Precision  Recall     F1  F1 (macro)  Gap (train-test)  Time (s)
+Logistic Regression (no scaling)          0.8195         0.8015     0.7971  0.8007 0.7989      0.8015            0.0180    2.4358
+    Logistic Regression (scaled)          0.9490         0.9405     0.9396  0.9396 0.9396      0.9405            0.0085    0.1137
+                       KNN (k=3)          0.9682         0.9347     0.9504  0.9152 0.9325      0.9347            0.0335    0.5193
+                      KNN (k=15)          0.9361         0.9290     0.9489  0.9044 0.9261      0.9288            0.0072    0.6089
+        Decision Tree (unpruned)          1.0000         0.9329     0.9323  0.9315 0.9319      0.9329            0.0671    0.2761
+     Decision Tree (max_depth=8)          0.9550         0.9298     0.9288  0.9288 0.9288      0.9298            0.0252    0.1379
+                   Random Forest          1.0000         0.9596     0.9602  0.9576 0.9589      0.9596            0.0404    0.7402
+               Gradient Boosting          0.9645         0.9463     0.9403  0.9513 0.9458      0.9463            0.0182    4.8800
+  saved figures/phishing/4_confusion_matrices.png
+  saved figures/phishing/5_model_comparison.png
+  saved figures/phishing/6_train_vs_test.png
+  saved figures/phishing/7_tree_depth.png
+
+Top 10 features (Random Forest):
+google_index           0.1884
+page_rank              0.1121
+nb_hyperlinks          0.0915
+web_traffic            0.0810
+nb_www                 0.0378
+domain_age             0.0296
+ratio_extHyperlinks    0.0281
+longest_word_path      0.0274
+phish_hints            0.0271
+ratio_intHyperlinks    0.0208
+  saved outputs/results_phishing.csv
+
+[android] Loading data/drebin-215-dataset-5560malware-9476-benign.csv ...
+[android] Loaded shape after cleaning: (7261, 216)
+
+===== Inspecting: android =====
+Shape (rows, columns): (7261, 216)
+Columns with missing values: 1
+TelephonyManager.getSimCountryIso    2
+dtype: int64
+Infinite values found (turned into missing): 0
+Duplicate rows removed: 7775
+Non-numeric values turned into missing: {'TelephonyManager.getSimCountryIso': 5}
+Top 5 columns with most outliers (IQR rule):
+TelephonyManager.getSimOperator    1707
+TelephonyManager.getLine1Number    1688
+getBinder                          1683
+READ_CONTACTS                      1648
+DexClassLoader                     1638
+dtype: int64
+Class distribution (0 = normal, 1 = positive):
+       count  percent
+class                
+0       5540     76.3
+1       1721     23.7
+Balance: IMBALANCED (ratio 3.22 : 1)
+  saved figures/android/1_class_balance.png
+  saved figures/android/2_correlation_heatmap.png
+  saved figures/android/3_feature_distributions.png
+[android] Train: (5808, 215), Test: (1453, 215)
+[android] Constant columns removed: 0
+[android] Features after preprocessing: 215
+  Logistic Regression (no scaling): done in 0.1s
+  Logistic Regression (scaled): done in 0.1s
+  KNN (k=3): done in 0.5s
+  KNN (k=15): done in 0.6s
+  Decision Tree (unpruned): done in 0.2s
+  Decision Tree (max_depth=8): done in 0.1s
+  Random Forest: done in 0.6s
+  Gradient Boosting: done in 3.1s
+  Unpruned tree depth: 48, leaves: 365
+  Limited tree depth: 8, leaves: 68
+
+===== Results: android =====
+                           Model  Train Accuracy  Test Accuracy  Precision  Recall     F1  F1 (macro)  Gap (train-test)  Time (s)
+Logistic Regression (no scaling)          0.9764         0.9663     0.9511  0.9041 0.9270      0.9525            0.0101    0.1206
+    Logistic Regression (scaled)          0.9797         0.9697     0.9518  0.9186 0.9349      0.9576            0.0100    0.1370
+                       KNN (k=3)          0.9819         0.9663     0.9511  0.9041 0.9270      0.9525            0.0156    0.4800
+                      KNN (k=15)          0.9592         0.9560     0.9545  0.8547 0.9018      0.9367            0.0032    0.6049
+        Decision Tree (unpruned)          0.9998         0.9422     0.8693  0.8895 0.8793      0.9207            0.0576    0.2205
+     Decision Tree (max_depth=8)          0.9432         0.9339     0.8543  0.8692 0.8617      0.9091            0.0093    0.1141
+                   Random Forest          0.9998         0.9766     0.9844  0.9157 0.9488      0.9668            0.0232    0.6083
+               Gradient Boosting          0.9721         0.9683     0.9715  0.8924 0.9303      0.9549            0.0038    3.1490
+  saved figures/android/4_confusion_matrices.png
+  saved figures/android/5_model_comparison.png
+  saved figures/android/6_train_vs_test.png
+  saved figures/android/7_tree_depth.png
+
+Top 10 features (Random Forest):
+TelephonyManager.getDeviceId        0.0467
+android.os.Binder                   0.0423
+SEND_SMS                            0.0354
+onServiceConnected                  0.0323
+attachInterface                     0.0301
+READ_PHONE_STATE                    0.0295
+TelephonyManager.getLine1Number     0.0280
+ServiceConnection                   0.0276
+transact                            0.0268
+TelephonyManager.getSubscriberId    0.0254
+  saved outputs/results_android.csv
+
+Saved outputs/results_all_datasets.csv

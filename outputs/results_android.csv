@@ -1,0 +1,9 @@
+Dataset,Model,Train Accuracy,Test Accuracy,Precision,Recall,F1,F1 (macro),Gap (train-test),Time (s)
+android,Logistic Regression (no scaling),0.9764,0.9663,0.9511,0.9041,0.927,0.9525,0.0101,0.1206
+android,Logistic Regression (scaled),0.9797,0.9697,0.9518,0.9186,0.9349,0.9576,0.01,0.137
+android,KNN (k=3),0.9819,0.9663,0.9511,0.9041,0.927,0.9525,0.0156,0.48
+android,KNN (k=15),0.9592,0.956,0.9545,0.8547,0.9018,0.9367,0.0032,0.6049
+android,Decision Tree (unpruned),0.9998,0.9422,0.8693,0.8895,0.8793,0.9207,0.0576,0.2205
+android,Decision Tree (max_depth=8),0.9432,0.9339,0.8543,0.8692,0.8617,0.9091,0.0093,0.1141
+android,Random Forest,0.9998,0.9766,0.9844,0.9157,0.9488,0.9668,0.0232,0.6083
+android,Gradient Boosting,0.9721,0.9683,0.9715,0.8924,0.9303,0.9549,0.0038,3.149
